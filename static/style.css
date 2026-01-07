@@ -1,0 +1,324 @@
+/* RESET DASAR */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BACKGROUND */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+/* CARD DASHBOARD */
+.card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 700px;
+    padding: 30px 35px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* JUDUL */
+.card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+.card p {
+    text-align: center;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+/* PEMISAH */
+hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* SUB JUDUL */
+h3, h4 {
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+/* LIST FILE */
+ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f9fafb;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* BUTTON UMUM */
+.btn {
+    text-decoration: none;
+    background: #4f46e5;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #4338ca;
+}
+
+/* BUTTON DANGER (ADMIN) */
+.btn.danger {
+    background: #dc2626;
+    margin-left: 6px;
+}
+
+.btn.danger:hover {
+    background: #b91c1c;
+}
+
+/* FORM */
+form {
+    margin-bottom: 15px;
+}
+
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* BUTTON FORM */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #7e22ce;
+}
+
+/* LOGOUT */
+a[href="/logout"] {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    color: #dc2626;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a[href="/logout"]:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .card {
+        padding: 20px;
+    }
+
+    li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+/* ============================= */
+/* CLI STYLE MENU (WEB VERSION) */
+/* ============================= */
+
+.menu-title {
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #1f2937;
+}
+
+/* BOX CLI */
+.cli-box {
+    background: #020617; /* hitam kebiruan */
+    color: #e5e7eb;
+    padding: 20px;
+    border-radius: 16px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    box-shadow: inset 0 0 0 1px #1e293b;
+}
+
+/* ITEM MENU */
+.cli-item {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0;
+    align-items: center;
+}
+
+.cli-item .num {
+    width: 24px;
+    color: #38bdf8; /* biru terminal */
+    font-weight: bold;
+}
+
+/* KONTEN MENU */
+.cli-content {
+    margin-left: 36px;
+    margin-bottom: 12px;
+}
+
+/* LIST FILE DI CLI */
+.cli-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.cli-content li {
+    background: none;
+    padding: 4px 0;
+    margin: 0;
+    font-size: 13px;
+    color: #e5e7eb;
+}
+
+/* LINK DOWNLOAD */
+.cli-content .link {
+    color: #22d3ee;
+    text-decoration: none;
+    margin-left: 8px;
+    font-size: 12px;
+}
+
+.cli-content .link:hover {
+    text-decoration: underline;
+}
+
+/* INPUT & BUTTON DI CLI */
+.cli-box input,
+.cli-box button {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+/* BUTTON CLI */
+.cli-box button {
+    background: #2563eb;
+    border-radius: 8px;
+    padding: 8px 12px;
+    width: auto;
+}
+
+.cli-box button:hover {
+    background: #1d4ed8;
+}
+
+.cli-content code {
+    display: inline-block;
+    background: #020617;
+    color: #38bdf8;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+/* HOME BUTTON KHUSUS */
+.home-btn {
+    display: inline-block;
+    background: #10b981;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.home-btn:hover {
+    background: #059669;
+}
+
+/* EXIT */
+.cli-item.exit a {
+    color: #f87171;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cli-item.exit a:hover {
+    text-decoration: underline;
+}
+
+/* HINT */
+.hint {
+    margin-left: 36px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* PWD TAMPILAN */
+.pwd-label {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-right: 6px;
+}
+
+.pwd-value {
+    background: #020617;
+    color: #38bdf8;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+/* RAPATKAN CLI CONTENT */
+.cli-content {
+    margin-left: 36px;
+    margin-bottom: 14px;
+}
+
+/* ACTION FILE (DOWNLOAD & DELETE) */
+.file-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.link.danger {
+    color: #f87171;
+}
+
+.link.danger:hover {
+    text-decoration: underline;
+    color: #ef4444;
+}
+

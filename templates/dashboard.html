@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FTP User Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>FTP USER DASHBOARD</h2>
+    <p><b>User:</b> {{ user }}</p>
+    <p><b>Direktori:</b> {{ pwd }}</p>
+
+    <hr>
+
+    <h3 class="menu-title">MENU FTP CLIENT</h3>
+
+<div class="cli-box">
+
+    <!-- 1. PWD -->
+    <div class="cli-item">
+        <span class="num">1.</span>
+        <span>Info direktori saat ini (PWD)</span>
+    </div>
+    <div class="cli-content">
+        <span class="pwd-label">Direktori aktif:</span>
+        <span class="pwd-value">{{ pwd }}</span>
+    </div>
+
+    <!-- 2. LIST FILE -->
+    <div class="cli-item">
+    <span class="num">2.</span>
+    <span>List file & folder di server</span>
+</div>
+
+<div class="cli-content">
+    <ul>
+        {% for f in files %}
+    <li>
+        <span>{{ f }}</span>
+
+        <div class="file-actions">
+            <a class="link" href="/download/{{ f }}">[Download]</a>
+
+            {% if role == "admin" and '.' in f %}
+                <a class="link danger"
+                   href="/delete/{{ f }}"
+                   onclick="return confirm('Yakin ingin menghapus {{ f }} ?')">
+                   [Delete]
+                </a>
+            {% endif %}
+        </div>
+    </li>
+{% endfor %}
+
+    </ul>
+</div>
+
+
+    <!-- 3. PINDAH -->
+    <div class="cli-item">
+        <span class="num">3.</span>
+        <span>Pindah direktori server</span>
+    </div>
+    <div class="cli-content">
+        <form method="post" action="/cd">
+            <input type="text" name="folder" placeholder="Nama folder">
+            <button>Pindah</button>
+        </form>
+    </div>
+
+    <!-- 4. UPLOAD -->
+    <div class="cli-item">
+        <span class="num">4.</span>
+        <span>Upload file ke server</span>
+    </div>
+    <div class="cli-content">
+        <form method="post" action="/upload" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button>Upload</button>
+        </form>
+    </div>
+
+    <!-- 0. KELUAR -->
+    <div class="cli-item exit">
+        <span class="num">0.</span>
+        <a href="/logout">Keluar</a>
+    </div>
+
+</div>
